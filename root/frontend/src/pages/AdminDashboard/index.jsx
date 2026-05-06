@@ -483,24 +483,27 @@ export default function AdminDashboard() {
                           status={req.status || req.status_name || "pending"}
                         />
                       </td>
-                      <td className="admin-dates-cell">
-                        <div className="text-gray proposed-dates-text">
+                      <div className="text-gray proposed-dates-text">
                           Proposed:{" "}
                           {req.proposed_date_1
                             ? `${req.proposed_date_1.split("T")[0]} / ${req.proposed_date_2.split("T")[0]}`
                             : "—"}
                         </div>
                         <div className="confirmed-date-text">
-                            Confirmed:{" "}
+                          Confirmed:{" "}
                           {req.visit_date
                             ? req.visit_date.split("T")[0]
-                            : ["Rejected", "Cancelled", "Completed"].includes(
-                                  req.status,
-                                )
-                              ? "—"
-                              : "Pending"}
+                            : req.preferred_date
+                              ? req.preferred_date.split("T")[0]
+                              : [4, 5, 6].includes(req.status_id) ||
+                                  [
+                                    "rejected",
+                                    "cancelled",
+                                    "completed",
+                                  ].includes(req.status?.toLowerCase()?.trim())
+                                ? "—"
+                                : "Pending"}
                         </div>
-                      </td>
                       <td
                         className={
                           req.rejection_reason

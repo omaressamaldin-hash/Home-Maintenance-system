@@ -181,9 +181,20 @@ export default function AdminAllTasks() {
                             ? `${req.proposed_date_1.split("T")[0]} / ${req.proposed_date_2.split("T")[0]}`
                             : "—"}
                         </div>
-                        <div className="confirmed-date-text">
+                       <div className="confirmed-date-text">
                           Confirmed:{" "}
-                          {req.visit_date?.split("T")[0] || "Pending"}
+                          {req.visit_date
+                            ? req.visit_date.split("T")[0]
+                            : req.preferred_date
+                              ? req.preferred_date.split("T")[0]
+                              : [4, 5, 6].includes(req.status_id) ||
+                                  [
+                                    "rejected",
+                                    "cancelled",
+                                    "completed",
+                                  ].includes(req.status?.toLowerCase()?.trim())
+                                ? "—"
+                                : "Pending"}
                         </div>
                       </td>
 
