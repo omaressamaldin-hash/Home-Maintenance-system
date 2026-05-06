@@ -1,0 +1,242 @@
+/* =========================================
+   1. LAYOUT & CONTAINERS
+========================================= */
+
+.full-width-main {
+  margin-left: 0;
+  width: 100%;
+}
+
+.left-aligned-header {
+  justify-content: flex-start;
+  padding-left: 30px;
+}
+
+.padded-content {
+  padding: 30px;
+}
+
+.left-title {
+  margin-top: 0;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.scrollable-panel {
+  overflow-x: auto;
+}
+
+.nowrap-table {
+  white-space: nowrap;
+}
+
+.empty-state-msg {
+  padding: 40px;
+  text-align: center;
+  color: #6b7280;
+}
+
+/* =========================================
+   2. BUTTONS
+========================================= */
+.back-btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  background: white;
+  cursor: pointer;
+  font-weight: 500;
+  color: #4b5563;
+  transition: background 0.2s;
+}
+
+.back-btn:hover {
+  background: #f9fafb;
+}
+
+/* =========================================
+   3. TEXT & UTILITY CLASSES
+========================================= */
+.fw-500 {
+  font-weight: 500;
+}
+
+.text-13 {
+  font-size: 13px;
+}
+
+.text-dark {
+  color: #1f2937;
+}
+
+.text-gray-dark {
+  color: #374151;
+}
+
+.text-gray-light {
+  color: #9ca3af;
+}
+
+/* =========================================
+4. SPECIFIC DATA STYLES (DATES & TECHS)
+========================================= */
+.tech-assigned {
+  color: #5c88ff;
+}
+
+.tech-unassigned {
+  color: #9ca3af;
+}
+
+.rejection-text {
+  color: #ef4444;
+  font-style: italic;
+  font-size: 13px;
+}
+
+.proposed-dates-text {
+  font-size: 11px;
+}
+
+.confirmed-date-text {
+  color: #2f6bff;
+  font-weight: bold;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.id-text-urgent {
+  color: #EF4444; 
+  font-weight: 600;
+}
+
+
+/* =========================================
+   5. RESPONSIVE DESIGN (MEDIA QUERIES)
+========================================= */
+
+/* --- TABLETS (Screens smaller than 1024px) --- */
+@media (max-width: 1024px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .content-wrapper,
+  .admin-content,
+  .tech-content-wrapper {
+    padding: 20px;
+  }
+
+  .sidebar,
+  .admin-sidebar,
+  .tech-sidebar {
+    width: 220px;
+  }
+}
+
+/* --- MOBILE PHONES (Screens smaller than 768px) --- */
+@media (max-width: 768px) {
+  .dashboard-layout,
+  .admin-layout,
+  .tech-dashboard-layout {
+    flex-direction: column;
+  }
+
+  /* Bottom Navigation Bar Setup */
+  .sidebar,
+  .admin-sidebar,
+  .tech-sidebar {
+    width: 100%;
+    height: auto;
+    padding: 10px 5px;
+    border-right: none;
+    border-top: 1px solid #e5e7eb;
+    order: 2;
+    position: fixed;
+    bottom: 0;
+    z-index: 100;
+    background-color: #ffffff;
+    box-shadow: 0 -4px 6px -1px rgba(0, 0, 0, 0.05);
+  }
+
+  /* Hide Desktop Elements */
+  .sidebar-logo,
+  .admin-logo,
+  .tech-sidebar-logo,
+  .sidebar-user,
+  .admin-sidebar-user,
+  .tech-sidebar-user {
+    display: none !important;
+  }
+
+  /* Horizontal Nav Links */
+  .sidebar-nav,
+  .admin-sidebar-nav,
+  .tech-sidebar-nav {
+    flex-direction: row;
+    justify-content: space-around;
+  }
+
+  .nav-item,
+  .tech-nav-item {
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 4px;
+    font-size: 11px;
+    text-align: center;
+    justify-content: center;
+    border-radius: 8px;
+  }
+
+  /* Push Main Content Up */
+  .main-area,
+  .admin-main,
+  .tech-main-area {
+    order: 1;
+    padding-bottom: 80px;
+  }
+
+  /* Header adjustments */
+  .topbar,
+  .admin-header,
+  .tech-topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 15px 20px;
+    gap: 15px;
+    height: auto;
+  }
+
+  .topbar-right,
+  .search-bar {
+    width: 100%;
+  }
+
+  .admin-header-inner {
+    padding: 15px 20px;
+  }
+
+  /* Stack Grids */
+  .stats-grid,
+  .middle-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .category-card {
+    width: calc(50% - 10px);
+  }
+
+  /* Ensure horizontal scrolling for tables/cards */
+  .panel,
+  .task-section,
+  .track-card,
+  .recent-requests-panel {
+    padding: 15px;
+    overflow-x: auto;
+  }
+
+  .track-footer {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
